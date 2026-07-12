@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;800&display=swap" rel="stylesheet">
     <style>
-        /* جميع الأنماط كما هي - تم حذفها للاختصار ولكنها موجودة في الكود الكامل */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Tajawal', sans-serif;
@@ -1203,6 +1202,18 @@
             gap: 10px;
         }
         .modal-box .breath-video:hover { background: #a8caa4; transform: scale(1.01); }
+        .modal-box .breath-instruction {
+            font-size: 0.85rem;
+            color: #1a4f31;
+            margin: 0.5rem 0 0.8rem;
+            line-height: 1.8;
+            text-align: right;
+            background: #e8f3ea;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            border-right: 4px solid #2b8c5e;
+        }
+        .modal-box .breath-instruction i { color: #2b8c5e; margin-left: 8px; }
         .modal-box .breath-timer {
             font-size: 2rem;
             font-weight: 800;
@@ -1605,7 +1616,7 @@
             </div>
             <div class="section-card">
                 <div class="card-title"><i class="fas fa-exclamation-triangle"></i> 3. زر الطوارئ</div>
-                <p>عند الشعور برغبة ملحة في التدخين، اضغط على زر <strong>"طوارئ"</strong>. ستظهر لك:</p>
+            طوارئ (أحتاج سيجاره)    <p>عند الشعور برغبة ملحة في التدخين، اضغط على زر <strong>"طوارئ (أحتاج سيجاره) "</strong>. ستظهر لك:</p>
                 <ul>
                     <li><i class="fas fa-quote-right"></i> رسالة تحفيزية عشوائية</li>
                     <li><i class="fas fa-play-circle"></i> تمرين تنفس بطيء لمدة 30 ثانية</li>
@@ -1827,6 +1838,16 @@
             <i class="fas fa-play-circle"></i> 
             <span>تمرين التنفس البطيء (30 ثانية)</span>
         </div>
+        <div class="breath-instruction">
+            <i class="fas fa-info-circle"></i>
+            <strong>طريقة أداء التمرين:</strong> اضغط على زر "تمرين التنفس" أعلاه، ثم اتبع النمط التالي:
+            <span style="display:block;margin-top:4px;font-weight:600;">
+                🫁 شهيق عميق من الأنف (4 ثوان) → حبس النفس (7 ثوان) → زفير بطيء من الفم (8 ثوان)
+            </span>
+            <span style="display:block;margin-top:4px;font-size:0.8rem;opacity:0.8;">
+                كرر هذه الدورة حتى انتهاء المؤقت. ركز على صوت تنفسك واشعر بتهدئة جسمك وعقلك.
+            </span>
+        </div>
         <div class="breath-timer" id="breathTimer" style="display:none;">⏱️ 00:30</div>
         <div class="analysis-section">
             <label><i class="fas fa-brain"></i> لماذا تشعر بالرغبة الآن؟ (تحليل نفسي)</label>
@@ -1859,7 +1880,7 @@
 
     <div class="journey-row">
         <button class="cta-journey" id="journeyBtn"><i class="fas fa-road"></i> رحلة اليوم</button>
-        <button class="emergency-small" id="emergencyBtn"><i class="fas fa-exclamation-triangle"></i> طوارئ</button>
+        <button class="emergency-small" id="emergencyBtn"><i class="fas fa-exclamation-triangle"></i> طوارئ (أحتاج سيجاره) </button>
     </div>
 
     <div class="daily-message" id="dailyMsg"><i class="fas fa-star"></i> اليوم: تنفس عميق 3 مرات، أنت أقوى من الرغبة!</div>
@@ -1919,7 +1940,7 @@
                     <div class="step-icon"><i class="fas fa-hand-paper"></i></div>
                     <div class="step-text">
                         <strong>2. التعامل مع الرغبة الملحة (استراتيجية الـ 4Ds)</strong>
-                        <div class="sub-desc"><span class="tag">طوارئ</span> عندما تشعر برغبة شديدة في تدخين سيجارة، تذكر أن هذه الرغبة تبلغ ذروتها وتتلاشى خلال 5 إلى 10 دقائق فقط. واجهها بالتالي:</div>
+                        <div class="sub-desc"><span class="tag">طوارئ (أحتاج سيجاره) </span> عندما تشعر برغبة شديدة في تدخين سيجارة، تذكر أن هذه الرغبة تبلغ ذروتها وتتلاشى خلال 5 إلى 10 دقائق فقط. واجهها بالتالي:</div>
                         <div class="sub-desc"><strong>التأجيل (Delay):</strong> انتظر لمدة 10 دقائق قبل أن تستسلم، وغالباً ستجد أن الرغبة قد خفت.</div>
                         <div class="sub-desc"><strong>التنفس العميق (Deep breathing):</strong> استنشق الهواء ببطء من أنفك واخرجه من فمك لتهدئة جهازك العصبي.</div>
                         <div class="sub-desc"><strong>شرب الماء (Drink water):</strong> اشرب كوباً من الماء ببطء شديد كبديل لحركة اليد والفم.</div>
@@ -2058,7 +2079,6 @@
 
         // ---------- TELEGRAM (بدون Markdown لتجنب أخطاء التنسيق) ----------
         async function sendToTelegram(name, experience) {
-            // استخدام نص عادي بدون تنسيق Markdown لتجنب الأخطاء
             const message = `📝 تجربة جديدة من موقع نَفَس\n\n👤 الاسم: ${name || 'مجهول'}\n\n📖 التجربة:\n${experience}\n\n📅 التاريخ: ${new Date().toLocaleString('ar-EG')}\n\n#تجربة_نفس #الإقلاع_عن_التدخين`;
             
             const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
@@ -2072,7 +2092,6 @@
                     body: JSON.stringify({
                         chat_id: CHAT_ID,
                         text: message
-                        // تم إزالة parse_mode لتجنب أخطاء Markdown
                     })
                 });
                 
@@ -2094,7 +2113,6 @@
                 }
             } catch (error) {
                 console.error('Network Error:', error);
-                // محاولة إرسال باستخدام طريقة بديلة
                 try {
                     return await sendToTelegramXHR(name, experience);
                 } catch (e) {
@@ -2104,7 +2122,6 @@
             }
         }
 
-        // طريقة بديلة باستخدام XMLHttpRequest (بدون Markdown)
         function sendToTelegramXHR(name, experience) {
             return new Promise((resolve, reject) => {
                 const message = `📝 تجربة جديدة من موقع نَفَس\n\n👤 الاسم: ${name || 'مجهول'}\n\n📖 التجربة:\n${experience}\n\n📅 التاريخ: ${new Date().toLocaleString('ar-EG')}\n\n#تجربة_نفس #الإقلاع_عن_التدخين`;
@@ -2641,7 +2658,110 @@
             settingsModal.style.display = 'none';
         }
 
-        function changeInfo() { settingsModal.style.display = 'none'; overlay.style.display = 'flex'; currentStep = 0; renderStep(0); }
+        // ---------- تم إصلاح دالة تغيير المعلومات ----------
+        function changeInfo() {
+            // إغلاق نافذة الإعدادات
+            settingsModal.style.display = 'none';
+            // إظهار نافذة الإعداد الأولي (Onboarding) لتحديث المعلومات فقط
+            overlay.style.display = 'flex';
+            // نبدأ من الخطوة الأولى (الاسم)
+            currentStep = 0;
+            // عرض بيانات المستخدم الحالية في الحقول
+            renderStepForUpdate(0);
+        }
+
+        // دالة منفصلة لتحديث المعلومات فقط (بدون إعادة تعيين الرحلة)
+        function renderStepForUpdate(stepIndex) {
+            const step = steps[stepIndex];
+            if (!step) { 
+                // عند الانتهاء من تحديث المعلومات، نغلق النافذة ونحفظ البيانات
+                overlay.style.display = 'none';
+                // تحديث الاسم في الواجهة
+                if (data.name) document.getElementById('userGreeting').innerText = 'مرحباً ' + data.name;
+                // إعادة حساب الإحصائيات بناءً على البيانات الجديدة
+                recalculateStatsAfterUpdate();
+                saveData();
+                refreshAll();
+                alert('✅ تم تحديث معلوماتك بنجاح!');
+                return; 
+            }
+            let html = '';
+            if (step.type === 'input') {
+                html = `
+                    <div class="question">${step.question}</div>
+                    <input type="text" id="onboardingInput" placeholder="${step.placeholder || ''}" value="${data[step.key] || ''}" autofocus>
+                    <button class="btn-next" id="onboardingNext">التالي <i class="fas fa-arrow-left"></i></button>
+                    <div class="step-indicator">تحديث المعلومات - خطوة ${stepIndex+1} من ${steps.length}</div>
+                `;
+            } else if (step.type === 'confirm') {
+                // نختصر خطوة التأكيد عند التحديث
+                html = `
+                    <div class="greeting"><i class="fas fa-smile"></i> مرحباً ${data.name}!</div>
+                    <div class="question" style="font-size:1.1rem;">${step.question}</div>
+                    <p style="margin:0.5rem 0;opacity:0.7;">${step.sub}</p>
+                    <p style="font-size:0.9rem;background:#eaf5ec;padding:0.4rem;border-radius:30px;">
+                        سعر العلبة: ${data.pricePerPack} ج.م | يومياً: ${data.cigsPerDay} سجائر
+                    </p>
+                    <button class="btn-next" id="onboardingNext">✅ تحديث المعلومات</button>
+                    <div class="step-indicator">خطوة ${stepIndex+1} من ${steps.length}</div>
+                `;
+            }
+            onboardingContent.innerHTML = html;
+            const nextBtn = document.getElementById('onboardingNext');
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (step.type === 'input') {
+                        const input = document.getElementById('onboardingInput');
+                        const val = input ? input.value.trim() : '';
+                        if (step.validate && !step.validate(val)) { alert('⚠️ الرجاء إدخال قيمة صحيحة.'); return; }
+                        if (step.key === 'name') data.name = val;
+                        else if (step.key === 'pricePerPack') data.pricePerPack = parseFloat(val);
+                        else if (step.key === 'cigsPerDay') { 
+                            data.cigsPerDay = parseFloat(val); 
+                            // تحديث الهدف الحالي بناءً على العدد الجديد (إذا كان الهدف أقل من العدد الجديد)
+                            if (data.currentCigsTarget < data.cigsPerDay) {
+                                data.currentCigsTarget = data.cigsPerDay;
+                            }
+                        }
+                        if (data.name) document.getElementById('userGreeting').innerText = 'مرحباً ' + data.name;
+                        // ننتقل للخطوة التالية
+                        renderStepForUpdate(stepIndex + 1);
+                    } else if (step.type === 'confirm') {
+                        // إنهاء التحديث
+                        overlay.style.display = 'none';
+                        if (data.name) document.getElementById('userGreeting').innerText = 'مرحباً ' + data.name;
+                        recalculateStatsAfterUpdate();
+                        saveData();
+                        refreshAll();
+                        alert('✅ تم تحديث معلوماتك بنجاح!');
+                    }
+                });
+            }
+            const inputField = document.getElementById('onboardingInput');
+            if (inputField) {
+                inputField.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('onboardingNext')?.click(); }
+                });
+                setTimeout(() => inputField.focus(), 100);
+            }
+        }
+
+        // دالة لإعادة حساب الإحصائيات بعد تحديث المعلومات (بدون مسح الرحلة)
+        function recalculateStatsAfterUpdate() {
+            // تحديث التوفير اليومي بناءً على السعر الجديد وعدد السجائر
+            const costPerCig = data.pricePerPack / 20;
+            // إعادة حساب المال والقلب والسجائر المتجنبة بناءً على الأيام الحالية
+            data.money = data.cigsPerDay * costPerCig * (data.days || 1);
+            data.heartbeats = data.cigsPerDay * 120 * (data.days || 1);
+            data.cigarettesAvoided = data.cigsPerDay * (data.days || 1);
+            // تحديث نسبة الأكسجين بناءً على الأيام
+            data.oxygen = Math.min(94, 68 + ((data.days || 1) * 0.4));
+            // تحديث الهدف اليومي إذا كان أقل من العدد الجديد
+            if (data.currentCigsTarget < data.cigsPerDay) {
+                data.currentCigsTarget = data.cigsPerDay;
+            }
+        }
 
         // ---------- DATA ----------
         function loadData() {
