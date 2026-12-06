@@ -598,8 +598,8 @@ html[data-theme="day"] .sheet-card,html[data-theme="paper"] .sheet-card{backgrou
 .sw-auto{background:linear-gradient(135deg,#E8F0FF 0 50%,#0B1024 50% 100%)}
 html[data-theme="day"] .stars{opacity:.22}
 html[data-theme="day"] .blob{opacity:.3}
-html[data-theme="day"] .sheet{background:color-mix(in srgb,#0C1222 42%,transparent)}
-html[data-theme="paper"] .sheet{background:color-mix(in srgb,#241B0E 44%,transparent)}
+html[data-theme="day"] .sheet:not(#shTimer){background:color-mix(in srgb,#0C1222 42%,transparent)}
+html[data-theme="paper"] .sheet:not(#shTimer){background:color-mix(in srgb,#241B0E 44%,transparent)}
 html[data-theme="day"] .halo,html[data-theme="paper"] .halo{border-color:rgba(12,20,40,.16)}
 html[data-theme="day"] .halo::after,html[data-theme="paper"] .halo::after{border-color:rgba(12,20,40,.08)}
 html[data-theme="day"] .orbit-ring,html[data-theme="paper"] .orbit-ring{border-color:rgba(12,20,40,.14);border-top-color:var(--sun)}
@@ -613,3 +613,22 @@ html.anim-paused .scene *{animation-play-state:paused!important}
   .world *,.orbit-stage *,.breath-waves *{animation:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- timer in daylight: same strength, light stage ---------- */
+html[data-theme="day"] #shTimer,html[data-theme="paper"] #shTimer{
+  background:radial-gradient(circle at 50% 38%,var(--ink-2),color-mix(in srgb,var(--sky-b) 70%,var(--ink)))}
+html[data-theme="day"] .timer-card .sheet-head h2,html[data-theme="paper"] .timer-card .sheet-head h2{color:var(--fg)}
+html[data-theme="day"] .timer-card .round,html[data-theme="paper"] .timer-card .round{
+  color:var(--fg-2);border-color:var(--hair-2);background:rgba(12,20,40,.05)}
+html[data-theme="day"] .timer-num b,html[data-theme="paper"] .timer-num b{
+  color:var(--fg);text-shadow:0 0 60px rgba(224,138,0,.28),0 0 120px rgba(255,143,122,.18)}
+html[data-theme="day"] .timer-num small,html[data-theme="paper"] .timer-num small{color:var(--dim)}
+html[data-theme="day"] .timer-card .tech,html[data-theme="paper"] .timer-card .tech{
+  color:var(--fg-2);border-color:var(--hair-2);background:rgba(12,20,40,.04)}
+html[data-theme="day"] .timer-card .tech.is-on,html[data-theme="paper"] .timer-card .tech.is-on{
+  color:#2B1B00;border-color:transparent;background:var(--sun)}
+html[data-theme="day"] .timer-card .btn-line,html[data-theme="paper"] .timer-card .btn-line{
+  color:var(--fg);border-color:var(--hair-2);background:rgba(12,20,40,.05)}
+html[data-theme="day"] .spiral path,html[data-theme="paper"] .spiral path{
+  stroke:rgba(224,138,0,.9);filter:none}
+html[data-theme="day"] .timer-card .blob,html[data-theme="paper"] .timer-card .blob{opacity:.2}
