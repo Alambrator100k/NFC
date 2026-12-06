@@ -632,3 +632,7 @@ html[data-theme="day"] .timer-card .btn-line,html[data-theme="paper"] .timer-car
 html[data-theme="day"] .spiral path,html[data-theme="paper"] .spiral path{
   stroke:rgba(224,138,0,.9);filter:none}
 html[data-theme="day"] .timer-card .blob,html[data-theme="paper"] .timer-card .blob{opacity:.2}
+
+html[data-theme="day"] .timer-num small,html[data-theme="paper"] .timer-num small{color:var(--fg-2)}
+html[data-theme="day"] .shine{background-image:linear-gradient(100deg,#B86F00,#D98600 42%,#8F5200)}
+html[data-theme="paper"] .shine{background-image:linear-gradient(100deg,#8F5310,#B9741A 42%,#6E3F08)}
