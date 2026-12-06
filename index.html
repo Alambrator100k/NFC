@@ -12,6 +12,22 @@
 <meta name="apple-mobile-web-app-title" content="نَفَس">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23070B18'/%3E%3Ccircle cx='32' cy='30' r='11' fill='%23FFC46B'/%3E%3Cpath d='M8 46h48' stroke='%23FFC46B' stroke-width='2' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var s=JSON.parse(localStorage.getItem('nafas.v2')||'null')||{};
+    var p=s.prefs||{};
+    var t=p.theme||'auto';
+    if(t==='auto'){var h=new Date().getHours();t=(h>=6&&h<18)?'day':'night';}
+    var d=document.documentElement;
+    d.dataset.theme=t;
+    if(p.font) d.dataset.font=p.font;
+  }catch(e){
+    var hh=new Date().getHours();
+    document.documentElement.dataset.theme=(hh>=6&&hh<18)?'day':'night';
+  }
+})();
+</script>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -494,7 +510,8 @@
     <section class="setting-block">
       <h3><svg><use href="#i-palette"/></svg> المظهر</h3>
       <div class="theme-grid" id="themeGrid">
-        <button class="swatch is-on" type="button" data-theme-set="sky"><span class="sw sw-sky"></span><b>سماء</b><small>بتفتح مع أيامك</small></button>
+        <button class="swatch is-on" type="button" data-theme-set="auto"><span class="sw sw-auto"></span><b>تلقائي</b><small>نهار بالنهار وليل بالليل</small></button>
+        <button class="swatch" type="button" data-theme-set="sky"><span class="sw sw-sky"></span><b>سماء</b><small>بتفتح مع أيامك</small></button>
         <button class="swatch" type="button" data-theme-set="night"><span class="sw sw-night"></span><b>ليل</b><small>هادئ وداكن</small></button>
         <button class="swatch" type="button" data-theme-set="day"><span class="sw sw-day"></span><b>نهار</b><small>فاتح وواضح</small></button>
         <button class="swatch" type="button" data-theme-set="paper"><span class="sw sw-paper"></span><b>ورق</b><small>دافي ومريح</small></button>
