@@ -251,7 +251,7 @@
     v: 2, name: '', pricePerPack: 40, cigsPerDay: 20, targetPerDay: 20,
     startDate: null, log: {}, cravings: [], points: 0, achievements: [],
     posts: [], celebrated: [], challengeDone: {}, challengesDone: 0,
-    prefs: { theme: 'sky', font: 'cairo', notif: false, motion: false }
+    prefs: { theme: 'auto', font: 'cairo', notif: false, motion: false }
   };
 
   let S = load();
@@ -379,25 +379,44 @@
   };
 
   /* ------------------------------------------------------------------ theme */
+  function resolveTheme() {
+    const p = (S.prefs && S.prefs.theme) || 'auto';
+    if (p !== 'auto') return p;
+    const h = new Date().getHours();
+    return (h >= 6 && h < 18) ? 'day' : 'night';
+  }
+
   function applyPrefs() {
     const p = S.prefs || {};
     const html = document.documentElement;
-    html.dataset.theme = p.theme || 'sky';
+    const theme = resolveTheme();
+    html.dataset.theme = theme;
     html.dataset.font = p.font || 'cairo';
     html.dataset.stage = E.started() ? String(E.stage()) : '0';
     document.body.classList.toggle('no-motion', !!p.motion);
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', p.theme === 'day' ? '#E8F0FF' : p.theme === 'paper' ? '#F4E9D5' : '#070B18');
-    $$('#themeGrid .swatch').forEach(b => b.classList.toggle('is-on', b.dataset.themeSet === (p.theme || 'sky')));
+    if (meta) meta.setAttribute('content', theme === 'day' ? '#E8F0FF' : theme === 'paper' ? '#F4E9D5' : '#070B18');
+    $$('#themeGrid .swatch').forEach(b => b.classList.toggle('is-on', b.dataset.themeSet === (p.theme || 'auto')));
     $$('#fontGrid .font-chip').forEach(b => b.classList.toggle('is-on', b.dataset.fontSet === (p.font || 'cairo')));
     const n = $('#setNotif'); if (n) n.setAttribute('aria-checked', String(!!p.notif));
     const m = $('#setMotion'); if (m) m.setAttribute('aria-checked', String(!!p.motion));
   }
 
+  /* auto theme: re-check on load, focus, return and once a minute */
+  function watchClockTheme() {
+    const tick = () => { if (((S.prefs && S.prefs.theme) || 'auto') === 'auto') applyPrefs(); };
+    setInterval(tick, 60000);
+    document.addEventListener('visibilitychange', () => {
+      document.documentElement.classList.toggle('anim-paused', document.hidden);
+      if (!document.hidden) tick();
+    });
+    window.addEventListener('focus', tick);
+  }
+
   function makeStars() {
     const box = $('#stars');
     if (!box || box.childElementCount) return;
-    const n = window.innerWidth < 600 ? 26 : 46;
+    const n = window.innerWidth < 600 ? 18 : 32;
     let html = '';
     for (let i = 0; i < n; i++) {
       const x = (Math.random() * 100).toFixed(2), y = (Math.random() * 70).toFixed(2);
@@ -411,6 +430,7 @@
   /* ----------------------------------------------------------------- render */
   function renderAll() {
     applyPrefs();
+    if (!renderAll.watched) { renderAll.watched = true; watchClockTheme(); }
     if (!E.started()) return;
     renderHome(); renderJourney(); renderHealth(); renderCommunity();
   }
@@ -1132,10 +1152,10 @@
         case 'timer': openSheet('shTimer'); break;
         case 'settings': openSheet('shSettings'); break;
         case 'theme': {
-          const order = ['sky', 'night', 'day', 'paper'];
-          const i = order.indexOf(S.prefs.theme || 'sky');
+          const order = ['auto', 'day', 'night', 'sky', 'paper'];
+          const i = order.indexOf(S.prefs.theme || 'auto');
           setTheme(order[(i + 1) % order.length]);
-          toast('المظهر: ' + ({ sky: 'سماء', night: 'ليل', day: 'نهار', paper: 'ورق' })[S.prefs.theme]);
+          toast('المظهر: ' + ({ auto: 'تلقائي', sky: 'سماء', night: 'ليل', day: 'نهار', paper: 'ورق' })[S.prefs.theme]);
           break;
         }
         case 'quote-next': {
